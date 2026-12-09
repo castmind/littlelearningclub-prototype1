@@ -1,0 +1,819 @@
+{
+  "homePrompt": "Hi, boys! Tap your name and come play with me.",
+  "learners": [
+    {
+      "name": "Nixxon",
+      "icon": "🚀",
+      "tint": "#ffd2bf",
+      "teacher": {
+        "greeting": "Hi, Nixxon! Ready to play? Pick a game and we’ll figure it out together.",
+        "retry": "Good try. Take another look. You can say it out loud if that helps.",
+        "correct": [
+          "You figured it out!",
+          "That’s the one. Nice thinking!",
+          "You got it, Nixxon!"
+        ],
+        "finish": "You did it, Nixxon! Want another go?"
+      },
+      "games": [
+        {
+          "name": "Letter Sounds",
+          "icon": "🔤",
+          "rounds": [
+            {
+              "prompt": "Say “moon” with me. What letter does it start with?",
+              "picture": "🌙|Moon",
+              "choices": [
+                "M",
+                "S",
+                "T"
+              ],
+              "answer": 0,
+              "hint": "Say “moon” slowly. What sound do you hear first?"
+            },
+            {
+              "prompt": "Here comes the sun! What letter does “sun” start with?",
+              "picture": "☀️|Sun",
+              "choices": [
+                "B",
+                "S",
+                "M"
+              ],
+              "answer": 1,
+              "hint": "Stretch out the first sound in “sun.”"
+            },
+            {
+              "prompt": "That’s a bear! What letter does “bear” start with?",
+              "picture": "🐻|Bear",
+              "choices": [
+                "T",
+                "M",
+                "B"
+              ],
+              "answer": 2,
+              "hint": "Say “bear” slowly. Listen to the first sound."
+            }
+          ]
+        },
+        {
+          "name": "Count It",
+          "icon": "🍎",
+          "rounds": [
+            {
+              "prompt": "Let’s count the apples. How many are there?",
+              "picture": "🍎 🍎 🍎",
+              "choices": [
+                "2",
+                "3",
+                "4"
+              ],
+              "answer": 1
+            },
+            {
+              "prompt": "Look at all those stars! How many can you count?",
+              "picture": "⭐ ⭐ ⭐ ⭐ ⭐",
+              "choices": [
+                "4",
+                "5",
+                "6"
+              ],
+              "answer": 1
+            },
+            {
+              "prompt": "Quack, quack! How many ducks do you see?",
+              "picture": "🦆 🦆",
+              "choices": [
+                "2",
+                "3",
+                "4"
+              ],
+              "answer": 0
+            }
+          ]
+        },
+        {
+          "name": "What Comes Next?",
+          "icon": "🧩",
+          "rounds": [
+            {
+              "prompt": "Star, moon. Star, moon. What comes next?",
+              "picture": "⭐ 🌙 ⭐ 🌙 ?",
+              "choices": [
+                "🌙|Moon",
+                "☀️|Sun",
+                "⭐|Star"
+              ],
+              "answer": 2
+            },
+            {
+              "prompt": "Apple, pear. Apple, pear. Can you finish the pattern?",
+              "picture": "🍎 🍐 🍎 🍐 ?",
+              "choices": [
+                "🍎|Apple",
+                "🍐|Pear",
+                "🍊|Orange"
+              ],
+              "answer": 0
+            },
+            {
+              "prompt": "Car, bus. Car, bus. Who’s next in line?",
+              "picture": "🚗 🚌 🚗 🚌 ?",
+              "choices": [
+                "🚂|Train",
+                "🚗|Car",
+                "🚌|Bus"
+              ],
+              "answer": 1
+            }
+          ]
+        },
+        {
+          "name": "Rhyme Time",
+          "icon": "🎵",
+          "rounds": [
+            {
+              "prompt": "Say “cat” with me. What rhymes with cat? Hat, dog, or sun?",
+              "picture": "🐱|Cat",
+              "choices": [
+                "🎩|Hat",
+                "🐶|Dog",
+                "☀️|Sun"
+              ],
+              "answer": 0,
+              "hint": "Say the words out loud. Which two end with the same sound?"
+            },
+            {
+              "prompt": "What rhymes with “bee”? Boat, tree, or duck?",
+              "picture": "🐝|Bee",
+              "choices": [
+                "⛵|Boat",
+                "🌳|Tree",
+                "🦆|Duck"
+              ],
+              "answer": 1
+            },
+            {
+              "prompt": "What rhymes with “fox”? Fish, cake, or box?",
+              "picture": "🦊|Fox",
+              "choices": [
+                "🐟|Fish",
+                "🍰|Cake",
+                "📦|Box"
+              ],
+              "answer": 2
+            }
+          ]
+        },
+        {
+          "name": "Who Has More?",
+          "icon": "🍓",
+          "rounds": [
+            {
+              "prompt": "We’re sharing strawberries. Which plate has more?",
+              "picture": "",
+              "choices": [
+                "🍓 🍓|Two strawberries",
+                "🍓 🍓 🍓 🍓|Four strawberries"
+              ],
+              "answer": 1,
+              "hint": "Try counting the berries on each plate."
+            },
+            {
+              "prompt": "The bunnies found carrots! Which pile has fewer?",
+              "picture": "",
+              "choices": [
+                "🥕 🥕|Two carrots",
+                "🥕 🥕 🥕|Three carrots"
+              ],
+              "answer": 0
+            },
+            {
+              "prompt": "Which two groups have the same number of stars? Tap the matching group.",
+              "picture": "⭐ ⭐ ⭐|Three stars",
+              "choices": [
+                "⭐ ⭐|Two stars",
+                "⭐ ⭐ ⭐|Three stars"
+              ],
+              "answer": 1
+            }
+          ]
+        },
+        {
+          "name": "Little Stories",
+          "icon": "📖",
+          "rounds": [
+            {
+              "prompt": "You want to grow a flower. What do you do first? Plant a seed, pick the flower, or smell it?",
+              "picture": "🌷|Flower",
+              "choices": [
+                "🌱|Plant a seed",
+                "💐|Pick the flower",
+                "👃|Smell the flower"
+              ],
+              "answer": 0
+            },
+            {
+              "prompt": "Your shoes are by the door. What goes on first? Shoes, socks, or a hat?",
+              "picture": "👟|Shoes",
+              "choices": [
+                "👟|Shoes",
+                "🧦|Socks",
+                "🧢|Hat"
+              ],
+              "answer": 1
+            },
+            {
+              "prompt": "You just built a snowman. What can you give him for a nose? A mitten, a boot, or a carrot?",
+              "picture": "⛄|Snowman",
+              "choices": [
+                "🧤|Mitten",
+                "🥾|Boot",
+                "🥕|Carrot"
+              ],
+              "answer": 2
+            }
+          ]
+        },
+        {
+          "name": "What’s Missing?",
+          "icon": "🔎",
+          "rounds": [
+            {
+              "prompt": "One number went missing! Count with me. One, two… what comes next? Then four.",
+              "picture": "1 · 2 · ? · 4",
+              "choices": [
+                "3",
+                "5",
+                "1"
+              ],
+              "answer": 0
+            },
+            {
+              "prompt": "Count with me. Three, four… which number goes in the middle before six?",
+              "picture": "3 · 4 · ? · 6",
+              "choices": [
+                "2",
+                "5",
+                "4"
+              ],
+              "answer": 1
+            },
+            {
+              "prompt": "We’re almost at ten! Seven, eight… what comes next? Then ten.",
+              "picture": "7 · 8 · ? · 10",
+              "choices": [
+                "6",
+                "8",
+                "9"
+              ],
+              "answer": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Atlas",
+      "icon": "🦕",
+      "tint": "#d8edbb",
+      "teacher": {
+        "greeting": "Hi, Atlas! Look at all our games. Which one should we play?",
+        "retry": "Good try! Let’s look at the pictures again.",
+        "correct": [
+          "Yes, that’s it!",
+          "You found it!",
+          "Nice work, Atlas!"
+        ],
+        "finish": "You did it, Atlas! Want to play again?"
+      },
+      "games": [
+        {
+          "name": "Find the Color",
+          "icon": "🎨",
+          "rounds": [
+            {
+              "prompt": "Can you find the red one?",
+              "picture": "",
+              "choices": [
+                "🔵|Blue",
+                "🔴|Red",
+                "🟢|Green"
+              ],
+              "answer": 1
+            },
+            {
+              "prompt": "Which one is yellow, like the sun?",
+              "picture": "",
+              "choices": [
+                "🟡|Yellow",
+                "🟣|Purple",
+                "🔵|Blue"
+              ],
+              "answer": 0
+            },
+            {
+              "prompt": "Find the one that’s green, like grass.",
+              "picture": "",
+              "choices": [
+                "🔴|Red",
+                "🟢|Green",
+                "🟡|Yellow"
+              ],
+              "answer": 1
+            }
+          ]
+        },
+        {
+          "name": "Match the Shape",
+          "icon": "🔺",
+          "rounds": [
+            {
+              "prompt": "Round and round! Can you find another circle?",
+              "picture": "shape:circle",
+              "choices": [
+                "shape:square",
+                "shape:triangle",
+                "shape:circle"
+              ],
+              "answer": 2
+            },
+            {
+              "prompt": "This triangle has three corners. Which one looks just like it?",
+              "picture": "shape:triangle",
+              "choices": [
+                "shape:triangle",
+                "shape:circle",
+                "shape:square"
+              ],
+              "answer": 0
+            },
+            {
+              "prompt": "Here’s a square. Can you find its match?",
+              "picture": "shape:square",
+              "choices": [
+                "shape:circle",
+                "shape:square",
+                "shape:triangle"
+              ],
+              "answer": 1
+            }
+          ]
+        },
+        {
+          "name": "Little Numbers",
+          "icon": "🐥",
+          "rounds": [
+            {
+              "prompt": "Peep, peep! Can you find one little chick?",
+              "picture": "",
+              "choices": [
+                "🐥 🐥|Two chicks",
+                "🐥|One chick"
+              ],
+              "answer": 1
+            },
+            {
+              "prompt": "Where are the two chicks?",
+              "picture": "",
+              "choices": [
+                "🐥 🐥|Two chicks",
+                "🐥|One chick"
+              ],
+              "answer": 0
+            },
+            {
+              "prompt": "Let’s find three chicks. One, two, three!",
+              "picture": "",
+              "choices": [
+                "🐥 🐥|Two chicks",
+                "🐥 🐥 🐥|Three chicks"
+              ],
+              "answer": 1
+            }
+          ]
+        },
+        {
+          "name": "Big and Little",
+          "icon": "🐘",
+          "rounds": [
+            {
+              "prompt": "Oh, look! Two elephants. Tap the big one.",
+              "picture": "",
+              "choices": [
+                "small:🐘|Little elephant",
+                "large:🐘|Big elephant"
+              ],
+              "answer": 1
+            },
+            {
+              "prompt": "Can you find the little ball?",
+              "picture": "",
+              "choices": [
+                "small:⚽|Little ball",
+                "large:⚽|Big ball"
+              ],
+              "answer": 0
+            },
+            {
+              "prompt": "Which teddy bear is bigger?",
+              "picture": "",
+              "choices": [
+                "large:🧸|Big teddy bear",
+                "small:🧸|Little teddy bear"
+              ],
+              "answer": 0
+            }
+          ]
+        },
+        {
+          "name": "Snack or Toy?",
+          "icon": "🧺",
+          "rounds": [
+            {
+              "prompt": "I’m hungry! Which one can we eat?",
+              "picture": "",
+              "choices": [
+                "🧸|Teddy bear",
+                "🍎|Apple",
+                "🚗|Toy car"
+              ],
+              "answer": 1
+            },
+            {
+              "prompt": "Let’s play! Which one goes in the toy box?",
+              "picture": "",
+              "choices": [
+                "⚽|Ball",
+                "🍌|Banana",
+                "🍓|Strawberry"
+              ],
+              "answer": 0
+            },
+            {
+              "prompt": "We’re packing a snack. What should we take?",
+              "picture": "",
+              "choices": [
+                "🧩|Puzzle",
+                "🚂|Toy train",
+                "🍐|Pear"
+              ],
+              "answer": 2
+            }
+          ]
+        },
+        {
+          "name": "Make That Face",
+          "icon": "😊",
+          "prompt": "Pick a face and make it with me.",
+          "explore": [
+            {
+              "icon": "😊",
+              "label": "Happy",
+              "message": "Show me your biggest smile! What makes you happy?"
+            },
+            {
+              "icon": "😢",
+              "label": "Sad",
+              "message": "That face looks sad. Can you show me a sad face?"
+            },
+            {
+              "icon": "😮",
+              "label": "Surprised",
+              "message": "Surprise! Can you make your mouth round like this?"
+            }
+          ]
+        },
+        {
+          "name": "On, Under, or Next To?",
+          "icon": "📦",
+          "rounds": [
+            {
+              "prompt": "Can you find Teddy on top of the box?",
+              "picture": "",
+              "choices": [
+                "place:on|Teddy on the box",
+                "place:under|Teddy under the box"
+              ],
+              "answer": 0
+            },
+            {
+              "prompt": "Teddy’s hiding under the box! Can you find him?",
+              "picture": "",
+              "choices": [
+                "place:on|Teddy on the box",
+                "place:under|Teddy under the box"
+              ],
+              "answer": 1
+            },
+            {
+              "prompt": "Can you find Teddy sitting next to the box?",
+              "picture": "",
+              "choices": [
+                "place:under|Teddy under the box",
+                "place:beside|Teddy beside the box"
+              ],
+              "answer": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Rome",
+      "icon": "🐻",
+      "tint": "#dcd9fc",
+      "teacher": {
+        "greeting": "Hi, Rome! I’m glad you’re here. Pick a picture and let’s play!",
+        "retry": "Let’s try the other picture.",
+        "correct": [
+          "There it is!",
+          "You found it!",
+          "Yay, Rome!"
+        ],
+        "finish": "You did it, Rome! Again?"
+      },
+      "games": [
+        {
+          "name": "Animal Sounds",
+          "icon": "🐮",
+          "prompt": "Who do you want to hear?",
+          "explore": [
+            {
+              "icon": "🐮",
+              "label": "Cow",
+              "message": "Moo! Can you moo like a cow?"
+            },
+            {
+              "icon": "🐶",
+              "label": "Dog",
+              "message": "Woof, woof! Hi, puppy!"
+            },
+            {
+              "icon": "🐱",
+              "label": "Cat",
+              "message": "Meow! Can you make a little kitty sound?"
+            }
+          ]
+        },
+        {
+          "name": "Find the Picture",
+          "icon": "🧸",
+          "rounds": [
+            {
+              "prompt": "Where’s the ball?",
+              "picture": "",
+              "choices": [
+                "⚽|Ball",
+                "🧸|Teddy bear"
+              ],
+              "answer": 0
+            },
+            {
+              "prompt": "Yum! Can you find the banana?",
+              "picture": "",
+              "choices": [
+                "🚗|Car",
+                "🍌|Banana"
+              ],
+              "answer": 1
+            },
+            {
+              "prompt": "Can you find Teddy?",
+              "picture": "",
+              "choices": [
+                "🧸|Teddy bear",
+                "⚽|Ball"
+              ],
+              "answer": 0
+            }
+          ]
+        },
+        {
+          "name": "Move With Me",
+          "icon": "👏",
+          "prompt": "Let’s move! Pick one.",
+          "explore": [
+            {
+              "icon": "👏",
+              "label": "Clap",
+              "message": "Clap with me! Clap, clap, clap!"
+            },
+            {
+              "icon": "👋",
+              "label": "Wave",
+              "message": "Give me a little wave. Hi, Rome!"
+            },
+            {
+              "icon": "👣",
+              "label": "Stomp",
+              "message": "Let’s stomp like a dinosaur! Stomp, stomp!"
+            }
+          ]
+        },
+        {
+          "name": "Touch Your Nose",
+          "icon": "👃",
+          "prompt": "Pick a picture, then find it on your body.",
+          "explore": [
+            {
+              "icon": "👃",
+              "label": "Nose",
+              "message": "Boop! Can you touch your nose?"
+            },
+            {
+              "icon": "👂",
+              "label": "Ear",
+              "message": "That’s an ear. Can you find your ear?"
+            },
+            {
+              "icon": "✋",
+              "label": "Hand",
+              "message": "Show me your hand. High five!"
+            }
+          ]
+        },
+        {
+          "name": "Beep Beep!",
+          "icon": "🚗",
+          "prompt": "Let’s make silly sounds. Pick a ride!",
+          "explore": [
+            {
+              "icon": "🚗",
+              "label": "Car",
+              "message": "Beep, beep! Can you pretend to drive?"
+            },
+            {
+              "icon": "🚂",
+              "label": "Train",
+              "message": "Choo choo! Here comes the train!"
+            },
+            {
+              "icon": "✈️",
+              "label": "Airplane",
+              "message": "Whoosh! Stretch your arms out and fly!"
+            }
+          ]
+        },
+        {
+          "name": "Find Its Twin",
+          "icon": "🧦",
+          "rounds": [
+            {
+              "prompt": "Here’s a sock. Where’s the other sock?",
+              "picture": "🧦|Sock",
+              "choices": [
+                "👟|Shoe",
+                "🧦|Sock"
+              ],
+              "answer": 1
+            },
+            {
+              "prompt": "Quack! Can you find another duck?",
+              "picture": "🦆|Duck",
+              "choices": [
+                "🦆|Duck",
+                "🐥|Chick"
+              ],
+              "answer": 0
+            },
+            {
+              "prompt": "Where’s the other apple?",
+              "picture": "🍎|Apple",
+              "choices": [
+                "🍌|Banana",
+                "🍎|Apple"
+              ],
+              "answer": 1
+            }
+          ]
+        },
+        {
+          "name": "One for Teddy",
+          "icon": "🧸",
+          "rounds": [
+            {
+              "prompt": "Teddy wants one banana. Can you find one?",
+              "picture": "",
+              "choices": [
+                "🍌|One banana",
+                "🍌 🍌|Two bananas"
+              ],
+              "answer": 0
+            },
+            {
+              "prompt": "Teddy found a friend! Can you give them two apples?",
+              "picture": "",
+              "choices": [
+                "🍎|One apple",
+                "🍎 🍎|Two apples"
+              ],
+              "answer": 1
+            },
+            {
+              "prompt": "One berry for Teddy, please!",
+              "picture": "",
+              "choices": [
+                "🍓 🍓|Two berries",
+                "🍓|One berry"
+              ],
+              "answer": 1
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "narration": {
+    "Hi, boys! Tap your name and come play with me.": "d200d62d30eb15",
+    "Hi, Nixxon! Ready to play? Pick a game and we’ll figure it out together.": "240f0e3a4c05b7",
+    "Good try. Take another look. You can say it out loud if that helps.": "afafea71e5ae6f",
+    "You figured it out!": "999c71e1622d66",
+    "That’s the one. Nice thinking!": "3eecdac5198244",
+    "You got it, Nixxon!": "fcacf08772f41c",
+    "You did it, Nixxon! Want another go?": "f80eb259cd2d69",
+    "Say “moon” with me. What letter does it start with?": "ee89a18dad336b",
+    "Say “moon” slowly. What sound do you hear first?": "e7cc74f1dd0f30",
+    "Here comes the sun! What letter does “sun” start with?": "c7b4d1d5a3002a",
+    "Stretch out the first sound in “sun.”": "09bf7a89d5ba49",
+    "That’s a bear! What letter does “bear” start with?": "f9321760dcdab4",
+    "Say “bear” slowly. Listen to the first sound.": "aff7fdb231bb28",
+    "Let’s count the apples. How many are there?": "d0557a1d30af14",
+    "Look at all those stars! How many can you count?": "6b4f737dd8d2a4",
+    "Quack, quack! How many ducks do you see?": "7263281e33282c",
+    "Star, moon. Star, moon. What comes next?": "250ee6998729f9",
+    "Apple, pear. Apple, pear. Can you finish the pattern?": "299099ea743645",
+    "Car, bus. Car, bus. Who’s next in line?": "bee4e7d2cfeb7a",
+    "Say “cat” with me. What rhymes with cat? Hat, dog, or sun?": "26b04474f90f44",
+    "Say the words out loud. Which two end with the same sound?": "ebdf67b578e17c",
+    "What rhymes with “bee”? Boat, tree, or duck?": "a3899d4a9b2e3a",
+    "What rhymes with “fox”? Fish, cake, or box?": "f0825aac4927ba",
+    "We’re sharing strawberries. Which plate has more?": "e4bc660df9f1d2",
+    "Try counting the berries on each plate.": "c61329a59c3607",
+    "The bunnies found carrots! Which pile has fewer?": "5693e077e14a13",
+    "Which two groups have the same number of stars? Tap the matching group.": "76743a7b29f180",
+    "You want to grow a flower. What do you do first? Plant a seed, pick the flower, or smell it?": "36d3694c0f0355",
+    "Your shoes are by the door. What goes on first? Shoes, socks, or a hat?": "81a9227f47b3ab",
+    "You just built a snowman. What can you give him for a nose? A mitten, a boot, or a carrot?": "8875a6f2338989",
+    "One number went missing! Count with me. One, two… what comes next? Then four.": "25b2bc8bc9c7c0",
+    "Count with me. Three, four… which number goes in the middle before six?": "af936bac972d32",
+    "We’re almost at ten! Seven, eight… what comes next? Then ten.": "16a223bbc87234",
+    "Hi, Atlas! Look at all our games. Which one should we play?": "8546911462213c",
+    "Good try! Let’s look at the pictures again.": "c149b403c3d8a4",
+    "Yes, that’s it!": "20e1e6b715d6e3",
+    "You found it!": "e1e693e6074790",
+    "Nice work, Atlas!": "62946275721879",
+    "You did it, Atlas! Want to play again?": "1f952b531adeaf",
+    "Can you find the red one?": "b612c7c06750dd",
+    "Which one is yellow, like the sun?": "46f83d4da770fe",
+    "Find the one that’s green, like grass.": "5b14d2e54f14a2",
+    "Round and round! Can you find another circle?": "c0f4badd5c35c6",
+    "This triangle has three corners. Which one looks just like it?": "dffcb2fd45c74a",
+    "Here’s a square. Can you find its match?": "98efad572d0c7a",
+    "Peep, peep! Can you find one little chick?": "b84f995bbce9c0",
+    "Where are the two chicks?": "f74fa8e43beaec",
+    "Let’s find three chicks. One, two, three!": "092a79e12805b8",
+    "Oh, look! Two elephants. Tap the big one.": "65492d1a13e0fc",
+    "Can you find the little ball?": "40940e63e4e140",
+    "Which teddy bear is bigger?": "ca0cbf645c50f5",
+    "I’m hungry! Which one can we eat?": "77fac52e36c558",
+    "Let’s play! Which one goes in the toy box?": "30a959b57c451f",
+    "We’re packing a snack. What should we take?": "833426e6e56317",
+    "Pick a face and make it with me.": "69ceac44868e1e",
+    "Show me your biggest smile! What makes you happy?": "60cf28213cc6cd",
+    "That face looks sad. Can you show me a sad face?": "e69c138b167b3b",
+    "Surprise! Can you make your mouth round like this?": "7d0b14fb6e0ff3",
+    "Can you find Teddy on top of the box?": "dc2615676e266b",
+    "Teddy’s hiding under the box! Can you find him?": "c413f141c15a84",
+    "Can you find Teddy sitting next to the box?": "0c6742dc6097f4",
+    "Hi, Rome! I’m glad you’re here. Pick a picture and let’s play!": "047b13ad606fea",
+    "Let’s try the other picture.": "da4bf4fd6824f8",
+    "There it is!": "419a5e4fb54524",
+    "Yay, Rome!": "574fa5d50365fe",
+    "You did it, Rome! Again?": "a74a3152a492aa",
+    "Who do you want to hear?": "d811c899efc8da",
+    "Moo! Can you moo like a cow?": "8023e1f6aca88f",
+    "Woof, woof! Hi, puppy!": "7625fbfb43bbf1",
+    "Meow! Can you make a little kitty sound?": "f5485e9667b522",
+    "Where’s the ball?": "38d1ff51d7ae41",
+    "Yum! Can you find the banana?": "cf8b6438e215d7",
+    "Can you find Teddy?": "985862ea0c7e35",
+    "Let’s move! Pick one.": "c09840fd1b6d9c",
+    "Clap with me! Clap, clap, clap!": "29545a36ae1fb1",
+    "Give me a little wave. Hi, Rome!": "3de331e3607b92",
+    "Let’s stomp like a dinosaur! Stomp, stomp!": "0bc1bdc584d1f5",
+    "Pick a picture, then find it on your body.": "94a34dcee07d7b",
+    "Boop! Can you touch your nose?": "a4e9194df31d65",
+    "That’s an ear. Can you find your ear?": "f94cd5c06f4cca",
+    "Show me your hand. High five!": "44bcfeda0e1aa7",
+    "Let’s make silly sounds. Pick a ride!": "f79404d029f46f",
+    "Beep, beep! Can you pretend to drive?": "dfed41de3eda22",
+    "Choo choo! Here comes the train!": "6119271ad08b05",
+    "Whoosh! Stretch your arms out and fly!": "0f40afa7a75b49",
+    "Here’s a sock. Where’s the other sock?": "e970311d835595",
+    "Quack! Can you find another duck?": "fcb954f1383540",
+    "Where’s the other apple?": "42cb14d9f922c4",
+    "Teddy wants one banana. Can you find one?": "38fb68858e1653",
+    "Teddy found a friend! Can you give them two apples?": "ae5d5e659c6512",
+    "One berry for Teddy, please!": "c30f626a2a5a80"
+  }
+}

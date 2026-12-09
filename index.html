@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f9f6ed">
+    <title>Little Learning Club</title>
+    <link rel="icon" href="icons/club-192.png" type="image/png">
+    <link rel="apple-touch-icon" href="icons/club-192.png">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="stylesheet" href="style.css">
+    <script src="browser.js" defer></script>
+  </head>
+  <body>
+    <div class="shell">
+      <header>
+        <button id="home" class="brand" type="button">
+          <span aria-hidden="true">✿</span> Little Learning Club
+        </button>
+        <button id="sound" class="utility" type="button" aria-pressed="true">
+          <span aria-hidden="true">🔊</span> <span>Sound on</span>
+        </button>
+      </header>
+      <main id="app" data-prompt-audio="">
+        <!-- home -->
+        <noscript>Turn on JavaScript to play Little Learning Club.</noscript>
+      </main>
+      <footer>
+        <span aria-hidden="true">✦</span> Made for Nixxon, Atlas &amp; Rome <span aria-hidden="true">✦</span>
+      </footer>
+    </div>
+    <p id="announcement" class="visually-hidden" role="status"></p>
+    <p id="load-error" class="load-error" role="alert" hidden></p>
+    <audio id="narrator" preload="none"></audio>
+  </body>
+</html>
