@@ -9,7 +9,7 @@ from club_content import Activity, ClubContent, Explore, Learner, Quiz
 @dataclass(frozen=True)
 class View:
     html: str
-    prompt_audio: str
+    prompt_audio: str | None
     audio: str | None
     focus: str = "h1"
     feedback: str = ""
@@ -70,7 +70,47 @@ def home_screen(content: ClubContent) -> View:
         <p>{escape(prompt)}</p>
       </section>
       <div class="grid menu">{cards}</div>
+      {button("Facilitator guide", "utility guide-link", "guide")}
     """, content.narration[prompt], audio=None)
+
+
+def guide_screen(content: ClubContent) -> View:
+    sections = []
+    for learner in content.learners:
+        activities = "".join(
+            f"""
+            <li>
+              <h3>{escape(game.name)}</h3>
+              <p><strong>Objective</strong> {escape(game.learning.objective)}</p>
+              <p><strong>Observe</strong> {escape(game.learning.observation)}</p>
+            </li>
+            """
+            for game in learner.games
+        )
+        sections.append(f"""
+          <section>
+            <h2>{escape(learner.name)}’s activities</h2>
+            <ul class="guide-activities">{activities}</ul>
+          </section>
+        """)
+
+    return View(f"""
+      {button("Back to the club", "back", "home")}
+      <article class="guide">
+        <h1 class="section-title" tabindex="-1">Facilitator guide</h1>
+        <section>
+          <h2>Facilitate a session</h2>
+          <ol>
+            <li>Offer a choice of activities. Let the learner decide when to repeat, pause, or stop.</li>
+            <li>Give the learner time to respond. Replay directions or model one example when needed.</li>
+            <li>Invite the learner to show how they decided. Accept speech, pointing, or a gesture.</li>
+          </ol>
+          <p>Use observations to decide what to practice next. Check a skill with a new
+          example before drawing conclusions about what the learner can do independently.</p>
+        </section>
+        {"".join(sections)}
+      </article>
+    """, prompt_audio=None, audio=None)
 
 
 def learner_screen(content: ClubContent, learner: Learner, learner_path: str) -> View:
@@ -202,7 +242,7 @@ def quiz_screen(
 def build_views(content: ClubContent) -> dict[str, View]:
     """Build the same views for live navigation and the offline cache."""
 
-    views = {"home": home_screen(content)}
+    views = {"home": home_screen(content), "guide": guide_screen(content)}
     for learner_index, learner in enumerate(content.learners):
         learner_path = f"learner/{learner_index}"
         menu = learner_screen(content, learner, learner_path)

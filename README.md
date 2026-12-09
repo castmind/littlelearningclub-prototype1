@@ -1,36 +1,39 @@
 # Little Learning Club
 
-Little Learning Club is a Python web app for early learners. It offers 21 short activities across three learner profiles, with picture choices and spoken feedback. After its first successful online load, the app can run every activity and play its narration offline.
+Little Learning Club is a CAST Minds instructional design prototype for early learning. It provides 21 picture-based activities across three learner profiles, with spoken directions and feedback. The prototype explores how activity choice, formative feedback, and brief opportunities to explain a response can support learner agency and reasoning.
 
-## Run it locally
+## Run the prototype
 
-Requires Python 3.10 or newer. From the project directory, run:
+Requires Python 3.10 or later and a browser with JavaScript. From the repository root, run:
 
 ```bash
 python3 app.py
 ```
 
-Open [http://localhost:3000](http://localhost:3000). To use another port, pass `--port 3001`.
+Open [http://localhost:3000](http://localhost:3000). Use `--port 3001` to select a different port. The built-in server is intended for local development and demonstrations.
 
-## How it works
+## Facilitate a session
 
-- **Content** lives in `content.json`. `club_content.py` validates quiz answers and narration references before the app starts.
-- **Game logic** lives in `game.py`. Python renders each quiz and exploration screen, including hints, answer feedback, and the next action.
-- **Delivery** lives in `app.py`. The server uses Python’s standard library and serves both individual views and a snapshot of those same views for offline play.
-- **Browser behavior** lives in `browser.js` and `sw.js`. They handle focus, narration playback, and offline storage. Python derives the service worker’s cache version from the actual content and assets.
+1. Open **Facilitator guide** from the home screen. Review the objective and observation prompt for the intended activity.
+2. Let the learner select an activity and decide when to repeat, pause, or stop. Provide time to respond before replaying the directions or modeling an example.
+3. Observe the strategy in addition to the answer. Invite the learner to explain a choice through speech, pointing, or gesture. Use a new example to check whether the learner can apply the skill independently.
 
-The catalog is small enough to render every valid state at startup. This keeps navigation stateless and lets the browser reuse Python’s results offline. The built-in server is intended for local development and demos.
+The guide supports formative observation. The app does not record responses or calculate learner scores.
 
-## Test and debug
+## Implementation
 
-```bash
-python3 -m unittest discover -s tests -v
-```
+| Component | Responsibility |
+| --- | --- |
+| `content.json` and `club_content.py` | Define the activity catalog and validate answer indices, facilitator notes, and narration references at startup. |
+| `game.py` | Render the facilitator guide and resolve quiz and exploration interactions. |
+| `app.py` | Serve Python-generated views and their matching offline snapshot. |
+| `browser.js` and `sw.js` | Manage keyboard focus, narration, and offline access. |
 
-The tests cover all activity choices, invalid catalog entries, HTTP responses, and cache version changes. GitHub Actions runs the suite on Python 3.10 and 3.12.
+Python renders the small set of supported activity states at startup. The browser uses the same views online and offline. The facilitator guide and narration are available offline after the first successful online load over HTTPS or localhost.
 
-- **Change an activity.** Edit `content.json` and restart the server. Answer indices start at zero. A picture token can include an accessible label after a pipe, as in `🌙|Moon`. Update the narration map and bundled MP3 if you change spoken wording.
-- **Check offline play.** Open the app over HTTPS or localhost. Once the service worker is active, switch the browser to offline mode, reload, and try an activity you haven’t played.
-- **Check a fresh build.** Close existing app tabs before reopening so the new worker can take over. During development, a fresh browser profile also gives you a clean cache.
+## Maintenance and release procedure
 
-The bundled prototype includes personalized names and narration. Review those assets before sharing the repository publicly.
+1. Update the activity objective and observation prompt when changing an activity. Answer indices start at zero. A picture token such as `🌙|Moon` provides an accessible label. If spoken wording changes, update its narration entry and MP3.
+2. Restart the server and run `python3 -m unittest discover -s tests -v`. Review reported failures before publishing. GitHub Actions runs the Python suite on 3.10 and 3.12.
+3. Verify keyboard navigation, quiz feedback, and narration in the browser. After the service worker activates, switch the browser offline, reload, then open an activity and the facilitator guide.
+4. Review the personalized names and bundled narration before changing repository visibility or distributing the prototype outside its intended audience.

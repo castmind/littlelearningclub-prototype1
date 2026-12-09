@@ -53,7 +53,11 @@
               "answer": 2,
               "hint": "Say “bear” slowly. Listen to the first sound."
             }
-          ]
+          ],
+          "learning": {
+            "objective": "Identify a word’s initial sound and associate it with a letter.",
+            "observation": "The learner says the initial sound before selecting the letter."
+          }
         },
         {
           "name": "Count It",
@@ -89,7 +93,11 @@
               ],
               "answer": 0
             }
-          ]
+          ],
+          "learning": {
+            "objective": "Count a small set using one number word for each object.",
+            "observation": "The learner points to each object once and uses the final number to state the total."
+          }
         },
         {
           "name": "What Comes Next?",
@@ -125,7 +133,11 @@
               ],
               "answer": 1
             }
-          ]
+          ],
+          "learning": {
+            "objective": "Identify the repeating unit in an alternating pattern.",
+            "observation": "The learner names or points through one repeat before predicting the next item."
+          }
         },
         {
           "name": "Rhyme Time",
@@ -162,7 +174,11 @@
               ],
               "answer": 2
             }
-          ]
+          ],
+          "learning": {
+            "objective": "Recognize words that share an ending sound.",
+            "observation": "The learner says or selects a pair of words with matching endings."
+          }
         },
         {
           "name": "Who Has More?",
@@ -196,7 +212,11 @@
               ],
               "answer": 1
             }
-          ]
+          ],
+          "learning": {
+            "objective": "Compare two sets using the concepts of more, fewer, and equal.",
+            "observation": "The learner pairs or counts objects to explain how the sets compare."
+          }
         },
         {
           "name": "Little Stories",
@@ -232,7 +252,11 @@
               ],
               "answer": 2
             }
-          ]
+          ],
+          "learning": {
+            "objective": "Use sequence and context to select an appropriate action or object.",
+            "observation": "The learner points to or explains a detail that supports the choice."
+          }
         },
         {
           "name": "What’s Missing?",
@@ -268,7 +292,11 @@
               ],
               "answer": 2
             }
-          ]
+          ],
+          "learning": {
+            "objective": "Supply a missing number in a short counting sequence.",
+            "observation": "The learner counts through the sequence and places the missing number in order."
+          }
         }
       ]
     },
@@ -321,7 +349,11 @@
               ],
               "answer": 1
             }
-          ]
+          ],
+          "learning": {
+            "objective": "Match a spoken color name to a visual example.",
+            "observation": "The learner finds the same color on a different object nearby."
+          }
         },
         {
           "name": "Match the Shape",
@@ -357,7 +389,11 @@
               ],
               "answer": 1
             }
-          ]
+          ],
+          "learning": {
+            "objective": "Match a circle, triangle, or square by its defining features.",
+            "observation": "The learner points to a feature such as a corner or a curved edge."
+          }
         },
         {
           "name": "Little Numbers",
@@ -390,7 +426,11 @@
               ],
               "answer": 1
             }
-          ]
+          ],
+          "learning": {
+            "objective": "Identify groups of one, two, or three objects.",
+            "observation": "The learner checks the quantity by pointing to each object or counting aloud."
+          }
         },
         {
           "name": "Big and Little",
@@ -423,7 +463,11 @@
               ],
               "answer": 0
             }
-          ]
+          ],
+          "learning": {
+            "objective": "Compare the relative size of two pictured objects.",
+            "observation": "The learner identifies the larger or smaller item in a new pair."
+          }
         },
         {
           "name": "Snack or Toy?",
@@ -459,7 +503,11 @@
               ],
               "answer": 2
             }
-          ]
+          ],
+          "learning": {
+            "objective": "Classify familiar objects according to their use.",
+            "observation": "The learner explains or demonstrates what someone does with the item."
+          }
         },
         {
           "name": "Make That Face",
@@ -481,7 +529,11 @@
               "label": "Surprised",
               "message": "Surprise! Can you make your mouth round like this?"
             }
-          ]
+          ],
+          "learning": {
+            "objective": "Recognize and imitate facial expressions associated with familiar emotions.",
+            "observation": "The learner imitates or points to an expression and may name the emotion."
+          }
         },
         {
           "name": "On, Under, or Next To?",
@@ -514,7 +566,11 @@
               ],
               "answer": 1
             }
-          ]
+          ],
+          "learning": {
+            "objective": "Interpret common spatial terms in relation to a reference object.",
+            "observation": "The learner places a toy on, under, or beside a box after hearing the instruction."
+          }
         }
       ]
     },
@@ -553,7 +609,11 @@
               "label": "Cat",
               "message": "Meow! Can you make a little kitty sound?"
             }
-          ]
+          ],
+          "learning": {
+            "objective": "Associate familiar animals with the sounds they make.",
+            "observation": "The learner points to an animal, imitates its sound, or responds when the sound is modeled."
+          }
         },
         {
           "name": "Find the Picture",
@@ -586,7 +646,11 @@
               ],
               "answer": 0
             }
-          ]
+          ],
+          "learning": {
+            "objective": "Match a familiar spoken noun to its pictured referent.",
+            "observation": "The learner points to the named picture and can look for a similar object nearby."
+          }
         },
         {
           "name": "Move With Me",
@@ -608,7 +672,11 @@
               "label": "Stomp",
               "message": "Let’s stomp like a dinosaur! Stomp, stomp!"
             }
-          ]
+          ],
+          "learning": {
+            "objective": "Respond to a movement prompt through an action or gesture.",
+            "observation": "The learner chooses or demonstrates a movement in a way that is comfortable."
+          }
         },
         {
           "name": "Touch Your Nose",
@@ -630,7 +698,11 @@
               "label": "Hand",
               "message": "Show me your hand. High five!"
             }
-          ]
+          ],
+          "learning": {
+            "objective": "Identify familiar body parts through pictures and gestures.",
+            "observation": "The learner points to the named body part on themselves or a doll."
+          }
         },
         {
           "name": "Beep Beep!",
@@ -652,7 +724,11 @@
               "label": "Airplane",
               "message": "Whoosh! Stretch your arms out and fly!"
             }
-          ]
+          ],
+          "learning": {
+            "objective": "Connect familiar vehicles with representative sounds or movements.",
+            "observation": "The learner matches a vehicle to a sound, gesture, or description."
+          }
         },
         {
           "name": "Find Its Twin",
@@ -685,7 +761,11 @@
               ],
               "answer": 1
             }
-          ]
+          ],
+          "learning": {
+            "objective": "Match an image to an identical example.",
+            "observation": "The learner compares the pictures and points to the matching pair."
+          }
         },
         {
           "name": "One for Teddy",
@@ -718,7 +798,11 @@
               ],
               "answer": 1
             }
-          ]
+          ],
+          "learning": {
+            "objective": "Select a set of one or two items in response to a request.",
+            "observation": "The learner distributes one item per recipient to check the quantity."
+          }
         }
       ]
     }

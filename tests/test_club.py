@@ -4,6 +4,7 @@ import shutil
 import tempfile
 import unittest
 from http.client import HTTPConnection
+from html import escape
 from pathlib import Path
 from threading import Thread
 
@@ -38,6 +39,11 @@ class ContentTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Invalid narration clip ID"):
             self.load()
 
+    def test_missing_observation_names_the_activity(self):
+        del self.catalog["learners"][0]["games"][0]["learning"]["observation"]
+        with self.assertRaisesRegex(ValueError, r"Nixxon / Letter Sounds.+observation prompt"):
+            self.load()
+
 
 class GameTests(unittest.TestCase):
     @classmethod
@@ -51,9 +57,25 @@ class GameTests(unittest.TestCase):
             with self.subTest(path=path):
                 for destination in re.findall(r'data-view="([^"]+)"', view.html):
                     self.assertIn(destination, self.views)
-                self.assertIn(view.prompt_audio, clips)
+                if path != "guide":
+                    self.assertIn(view.prompt_audio, clips)
                 if view.audio is not None:
                     self.assertIn(view.audio, clips)
+
+    def test_guide_covers_every_activity_and_returns_home(self):
+        guide = self.views["guide"]
+        self.assertIn('data-view="guide"', self.views["home"].html)
+        self.assertIn('data-view="home"', guide.html)
+        self.assertIsNone(guide.prompt_audio)
+        self.assertIsNone(guide.audio)
+        self.assertEqual(
+            re.findall(r"<h3>(.*?)</h3>", guide.html),
+            [escape(game.name) for learner in self.content.learners for game in learner.games],
+        )
+        for learner in self.content.learners:
+            for game in learner.games:
+                self.assertIn(escape(game.learning.objective), guide.html)
+                self.assertIn(escape(game.learning.observation), guide.html)
 
     def test_all_activities_resolve_choices(self):
         for learner_index, learner in enumerate(self.content.learners):

@@ -347,3 +347,34 @@ footer span {
   background: #fffdf6;
   text-align: center;
 }
+
+.guide-link {
+  margin-top: 22px;
+}
+
+.guide {
+  padding: clamp(18px, 4vw, 40px);
+  border: 2px solid #26352f;
+  border-radius: 28px;
+  background: #fffdf6;
+  line-height: 1.55;
+}
+
+.guide section {
+  margin-top: 28px;
+}
+
+.guide-activities {
+  padding: 0;
+  list-style: none;
+}
+
+.guide-activities li {
+  padding: 15px 0;
+  border-top: 1px solid #cfcab9;
+}
+
+.guide-activities h3,
+.guide-activities p {
+  margin: 0 0 6px;
+}

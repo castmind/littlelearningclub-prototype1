@@ -23,9 +23,16 @@ class ExploreChoice:
 
 
 @dataclass(frozen=True)
+class LearningNotes:
+    objective: str
+    observation: str
+
+
+@dataclass(frozen=True)
 class Quiz:
     name: str
     icon: str
+    learning: LearningNotes
     rounds: tuple[QuizRound, ...]
 
 
@@ -33,6 +40,7 @@ class Quiz:
 class Explore:
     name: str
     icon: str
+    learning: LearningNotes
     prompt: str
     choices: tuple[ExploreChoice, ...]
 
@@ -98,6 +106,17 @@ def load_content(path: Path) -> ClubContent:
             if is_quiz == ("explore" in item):
                 raise ValueError(f"{location} must define exactly one activity type")
 
+            notes = item.get("learning")
+            if not isinstance(notes, dict):
+                raise ValueError(f"{location} requires facilitator notes")
+            objective = notes.get("objective")
+            observation = notes.get("observation")
+            if not isinstance(objective, str) or not objective.strip():
+                raise ValueError(f"{location} requires a learning objective")
+            if not isinstance(observation, str) or not observation.strip():
+                raise ValueError(f"{location} requires an observation prompt")
+            learning = LearningNotes(objective.strip(), observation.strip())
+
             if is_quiz:
                 rounds = []
                 for number, entry in enumerate(item["rounds"], start=1):
@@ -115,13 +134,13 @@ def load_content(path: Path) -> ClubContent:
                     rounds.append(QuizRound(entry["prompt"], entry["picture"], choices, answer, hint))
                 if not rounds:
                     raise ValueError(f"{location} requires at least one round")
-                activities.append(Quiz(title, item["icon"], tuple(rounds)))
+                activities.append(Quiz(title, item["icon"], learning, tuple(rounds)))
             else:
                 choices = tuple(ExploreChoice(**entry) for entry in item["explore"])
                 if not choices:
                     raise ValueError(f"{location} requires at least one explore choice")
                 require_narration(location, item["prompt"], *(choice.message for choice in choices))
-                activities.append(Explore(title, item["icon"], item["prompt"], choices))
+                activities.append(Explore(title, item["icon"], learning, item["prompt"], choices))
 
         learners.append(Learner(name, profile["icon"], profile["tint"], teacher, tuple(activities)))
 
