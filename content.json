@@ -1,19 +1,19 @@
 {
-  "homePrompt": "Hi, boys! Tap your name and come play with me.",
+  "homePrompt": "Choose a picture to find your games.",
   "learners": [
     {
-      "name": "Nixxon",
+      "name": "Rocket",
       "icon": "🚀",
       "tint": "#ffd2bf",
       "teacher": {
-        "greeting": "Hi, Nixxon! Ready to play? Pick a game and we’ll figure it out together.",
+        "greeting": "Choose a game to play.",
         "retry": "Good try. Take another look. You can say it out loud if that helps.",
         "correct": [
           "You figured it out!",
           "That’s the one. Nice thinking!",
-          "You got it, Nixxon!"
+          "Nice work!"
         ],
-        "finish": "You did it, Nixxon! Want another go?"
+        "finish": "You did it! Would you like to play again?"
       },
       "games": [
         {
@@ -301,18 +301,18 @@
       ]
     },
     {
-      "name": "Atlas",
+      "name": "Dinosaur",
       "icon": "🦕",
       "tint": "#d8edbb",
       "teacher": {
-        "greeting": "Hi, Atlas! Look at all our games. Which one should we play?",
+        "greeting": "Choose a game to play.",
         "retry": "Good try! Let’s look at the pictures again.",
         "correct": [
           "Yes, that’s it!",
           "You found it!",
-          "Nice work, Atlas!"
+          "Nice work!"
         ],
-        "finish": "You did it, Atlas! Want to play again?"
+        "finish": "You did it! Would you like to play again?"
       },
       "games": [
         {
@@ -575,18 +575,18 @@
       ]
     },
     {
-      "name": "Rome",
+      "name": "Bear",
       "icon": "🐻",
       "tint": "#dcd9fc",
       "teacher": {
-        "greeting": "Hi, Rome! I’m glad you’re here. Pick a picture and let’s play!",
+        "greeting": "Choose a game to play.",
         "retry": "Let’s try the other picture.",
         "correct": [
           "There it is!",
           "You found it!",
-          "Yay, Rome!"
+          "Nice work!"
         ],
-        "finish": "You did it, Rome! Again?"
+        "finish": "You did it! Would you like to play again?"
       },
       "games": [
         {
@@ -665,7 +665,7 @@
             {
               "icon": "👋",
               "label": "Wave",
-              "message": "Give me a little wave. Hi, Rome!"
+              "message": "Give me a little wave. Hello!"
             },
             {
               "icon": "👣",
@@ -808,13 +808,9 @@
     }
   ],
   "narration": {
-    "Hi, boys! Tap your name and come play with me.": "d200d62d30eb15",
-    "Hi, Nixxon! Ready to play? Pick a game and we’ll figure it out together.": "240f0e3a4c05b7",
     "Good try. Take another look. You can say it out loud if that helps.": "afafea71e5ae6f",
     "You figured it out!": "999c71e1622d66",
     "That’s the one. Nice thinking!": "3eecdac5198244",
-    "You got it, Nixxon!": "fcacf08772f41c",
-    "You did it, Nixxon! Want another go?": "f80eb259cd2d69",
     "Say “moon” with me. What letter does it start with?": "ee89a18dad336b",
     "Say “moon” slowly. What sound do you hear first?": "e7cc74f1dd0f30",
     "Here comes the sun! What letter does “sun” start with?": "c7b4d1d5a3002a",
@@ -841,12 +837,9 @@
     "One number went missing! Count with me. One, two… what comes next? Then four.": "25b2bc8bc9c7c0",
     "Count with me. Three, four… which number goes in the middle before six?": "af936bac972d32",
     "We’re almost at ten! Seven, eight… what comes next? Then ten.": "16a223bbc87234",
-    "Hi, Atlas! Look at all our games. Which one should we play?": "8546911462213c",
     "Good try! Let’s look at the pictures again.": "c149b403c3d8a4",
     "Yes, that’s it!": "20e1e6b715d6e3",
     "You found it!": "e1e693e6074790",
-    "Nice work, Atlas!": "62946275721879",
-    "You did it, Atlas! Want to play again?": "1f952b531adeaf",
     "Can you find the red one?": "b612c7c06750dd",
     "Which one is yellow, like the sun?": "46f83d4da770fe",
     "Find the one that’s green, like grass.": "5b14d2e54f14a2",
@@ -869,11 +862,8 @@
     "Can you find Teddy on top of the box?": "dc2615676e266b",
     "Teddy’s hiding under the box! Can you find him?": "c413f141c15a84",
     "Can you find Teddy sitting next to the box?": "0c6742dc6097f4",
-    "Hi, Rome! I’m glad you’re here. Pick a picture and let’s play!": "047b13ad606fea",
     "Let’s try the other picture.": "da4bf4fd6824f8",
     "There it is!": "419a5e4fb54524",
-    "Yay, Rome!": "574fa5d50365fe",
-    "You did it, Rome! Again?": "a74a3152a492aa",
     "Who do you want to hear?": "d811c899efc8da",
     "Moo! Can you moo like a cow?": "8023e1f6aca88f",
     "Woof, woof! Hi, puppy!": "7625fbfb43bbf1",
@@ -883,7 +873,6 @@
     "Can you find Teddy?": "985862ea0c7e35",
     "Let’s move! Pick one.": "c09840fd1b6d9c",
     "Clap with me! Clap, clap, clap!": "29545a36ae1fb1",
-    "Give me a little wave. Hi, Rome!": "3de331e3607b92",
     "Let’s stomp like a dinosaur! Stomp, stomp!": "0bc1bdc584d1f5",
     "Pick a picture, then find it on your body.": "94a34dcee07d7b",
     "Boop! Can you touch your nose?": "a4e9194df31d65",
@@ -898,6 +887,11 @@
     "Where’s the other apple?": "42cb14d9f922c4",
     "Teddy wants one banana. Can you find one?": "38fb68858e1653",
     "Teddy found a friend! Can you give them two apples?": "ae5d5e659c6512",
-    "One berry for Teddy, please!": "c30f626a2a5a80"
+    "One berry for Teddy, please!": "c30f626a2a5a80",
+    "Choose a picture to find your games.": "cb70408f801279",
+    "Choose a game to play.": "e80d51a637dbba",
+    "You did it! Would you like to play again?": "6a0b8396663444",
+    "Nice work!": "af788a36b55f0a",
+    "Give me a little wave. Hello!": "a98ace9c0a9d30"
   }
 }

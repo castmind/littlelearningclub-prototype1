@@ -35,7 +35,7 @@ class ContentTests(unittest.TestCase):
 
     def test_wrong_answer_index_names_the_round(self):
         self.catalog["learners"][0]["games"][0]["rounds"][0]["answer"] = -1
-        with self.assertRaisesRegex(ValueError, r"Nixxon / Letter Sounds, round 1.+index"):
+        with self.assertRaisesRegex(ValueError, r"Rocket / Letter Sounds, round 1.+index"):
             self.load()
 
     def test_missing_narration_names_the_round(self):
@@ -51,7 +51,7 @@ class ContentTests(unittest.TestCase):
 
     def test_missing_observation_names_the_activity(self):
         del self.catalog["learners"][0]["games"][0]["learning"]["observation"]
-        with self.assertRaisesRegex(ValueError, r"Nixxon / Letter Sounds.+observation prompt"):
+        with self.assertRaisesRegex(ValueError, r"Rocket / Letter Sounds.+observation prompt"):
             self.load()
 
 
@@ -60,6 +60,10 @@ class GameTests(unittest.TestCase):
     def setUpClass(cls):
         cls.content = load_content(ROOT / "content.json")
         cls.views = build_views(cls.content)
+
+    def test_every_bundled_recording_has_a_catalog_entry(self):
+        shipped = {file.relative_to(ROOT).as_posix() for file in (ROOT / "audio/teacher").glob("*.mp3")}
+        self.assertEqual(shipped, set(self.content.narration.values()))
 
     def test_every_button_has_a_destination_and_every_view_has_audio(self):
         clips = set(self.content.narration.values())
