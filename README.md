@@ -67,3 +67,13 @@ python -m pip install -r checks/requirements.txt
 python -m playwright install chromium
 python checks/browser.py http://localhost:3000
 ```
+
+## Catalog quality and evaluation
+
+The catalog now rejects duplicate option tokens and non-hex learner tints. This prevents identical answer controls and keeps catalog values from introducing arbitrary CSS declarations. Exact token matching cannot detect semantically equivalent pictures; review these manually.
+
+### Formative evaluation protocol (proposed)
+
+Use synthetic examples for software tests. In a caregiver-facilitated session, offer a choice to pause or stop, then present one familiar task and one novel transfer task. Record only anonymous aggregate observations outside the application: independent response, response after a hint, or not observed. Do not equate completion with mastery. Review accessibility with keyboard, touch and assistive technology; note barriers separately from learner performance. No learner study or learning outcome is claimed.
+
+The application is a deterministic Python/browser prototype, not a runtime LLM tutor. AI-assisted development and instructional prompt design should be documented separately from the software's execution path.
