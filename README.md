@@ -20,6 +20,14 @@ Open [http://localhost:3000](http://localhost:3000). Use `--port 3001` to select
 
 The guide supports formative observation. The app does not record responses or calculate learner scores.
 
+## Instructional engineering notes
+
+Write the objective as an observable action. In **Count It**, ask the learner to touch each apple once, then give the total. In **What Comes Next?**, ask the learner to show where the pattern repeats before predicting the next item. A correct selection alone gives limited evidence about the strategy used.
+
+Use a round-specific hint when the activity calls for a particular strategy. A retry preserves all choices and gives the learner another opportunity to act. Exploration activities accept every selection and can be repeated in any order. Keep facilitator observations outside the game state so a session can restart without carrying forward a judgment about the learner.
+
+During content review, verify the spoken prompt, picture, answer key, and feedback together. After revising an activity, check that its observation prompt still describes behavior a facilitator can see or hear.
+
 ## Implementation
 
 | Component | Responsibility |

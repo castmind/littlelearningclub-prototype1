@@ -23,6 +23,16 @@ class ContentTests(unittest.TestCase):
             path.write_text(json.dumps(self.catalog), encoding="utf-8")
             return load_content(path)
 
+    def test_choice_list_cannot_be_a_single_string(self):
+        self.catalog["learners"][0]["games"][0]["rounds"][0]["choices"] = "MST"
+        with self.assertRaisesRegex(ValueError, r"Letter Sounds, round 1 requires at least two choices"):
+            self.load()
+
+    def test_blank_choice_names_the_activity(self):
+        self.catalog["learners"][0]["games"][0]["rounds"][0]["choices"][0] = "  "
+        with self.assertRaisesRegex(ValueError, r"Letter Sounds, round 1 requires a label"):
+            self.load()
+
     def test_wrong_answer_index_names_the_round(self):
         self.catalog["learners"][0]["games"][0]["rounds"][0]["answer"] = -1
         with self.assertRaisesRegex(ValueError, r"Nixxon / Letter Sounds, round 1.+index"):

@@ -1,5 +1,6 @@
 """Render the playable screens and resolve choices from the club's bundled content."""
 
+from collections.abc import Iterator
 from dataclasses import dataclass, replace
 from html import escape
 
@@ -239,9 +240,35 @@ def quiz_screen(
     )
 
 
-def build_views(content: ClubContent) -> dict[str, View]:
-    """Build the same views for live navigation and the offline cache."""
+def activity_views(
+    content: ClubContent, learner: Learner, game: Activity, learner_path: str, path: str,
+) -> Iterator[tuple[str, View]]:
+    """Enumerate the entry, response, and completion screens for one activity."""
+    if isinstance(game, Explore):
+        yield path, explore_screen(content, learner, game, learner_path, path)
+        for choice in range(len(game.choices)):
+            yield f"{path}/choice/{choice}", explore_screen(
+                content, learner, game, learner_path, path, choice
+            )
+        return
 
+    for index, question in enumerate(game.rounds):
+        round_path = f"{path}/round/{index}"
+        yield round_path, quiz_screen(content, learner, game, learner_path, path, index)
+        for choice in range(len(question.choices)):
+            yield f"{round_path}/choice/{choice}", quiz_screen(
+                content, learner, game, learner_path, path, index, choice
+            )
+
+    again = button("Play again", "next again", game_start(path, game))
+    yield f"{path}/finish", game_screen(
+        content, learner, game, learner_path, learner.teacher.finish,
+        f'<div class="picture" aria-hidden="true">🌟</div>{again}',
+    )
+
+
+def build_views(content: ClubContent) -> dict[str, View]:
+    """Use a single catalog of destinations for navigation and offline play."""
     views = {"home": home_screen(content), "guide": guide_screen(content)}
     for learner_index, learner in enumerate(content.learners):
         learner_path = f"learner/{learner_index}"
@@ -250,25 +277,5 @@ def build_views(content: ClubContent) -> dict[str, View]:
         views[f"{learner_path}/back"] = replace(menu, audio=None)
         for game_index, game in enumerate(learner.games):
             path = f"{learner_path}/game/{game_index}"
-            if isinstance(game, Explore):
-                views[path] = explore_screen(content, learner, game, learner_path, path)
-                for choice in range(len(game.choices)):
-                    views[f"{path}/choice/{choice}"] = explore_screen(
-                        content, learner, game, learner_path, path, choice
-                    )
-                continue
-
-            for index, round_data in enumerate(game.rounds):
-                round_path = f"{path}/round/{index}"
-                views[round_path] = quiz_screen(content, learner, game, learner_path, path, index)
-                for choice in range(len(round_data.choices)):
-                    views[f"{round_path}/choice/{choice}"] = quiz_screen(
-                        content, learner, game, learner_path, path, index, choice
-                    )
-            prompt = learner.teacher.finish
-            again = button("Play again", "next again", game_start(path, game))
-            views[f"{path}/finish"] = game_screen(
-                content, learner, game, learner_path, prompt,
-                f'<div class="picture" aria-hidden="true">🌟</div>{again}',
-            )
+            views.update(activity_views(content, learner, game, learner_path, path))
     return views
