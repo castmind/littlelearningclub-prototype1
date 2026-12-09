@@ -100,6 +100,8 @@ def read_round(entry: dict, location: str, narration: dict[str, str]) -> QuizRou
         raise ValueError(f"{location} requires at least two choices")
     if any(not isinstance(choice, str) or not choice.strip() for choice in choices):
         raise ValueError(f"{location} requires a label for each choice")
+    if len(set(choices)) != len(choices):
+        raise ValueError(f"{location} contains duplicate choices")
     answer = entry["answer"]
     if type(answer) is not int or not 0 <= answer < len(choices):
         raise ValueError(f"{location} has an invalid answer index: {answer!r}")
@@ -134,14 +136,17 @@ def read_activity(item: dict, learner: str, narration: dict[str, str]) -> Activi
 
 
 def read_learner(profile: dict, narration: dict[str, str]) -> Learner:
-    name = profile["name"]
+    name = required_text(profile["name"], "Learner requires a name")
+    tint = profile["tint"]
+    if not isinstance(tint, str) or not re.fullmatch(r"#[0-9a-fA-F]{6}", tint):
+        raise ValueError(f"{name}: expected a six-digit hex tint")
     lines = profile["teacher"]
     teacher = Teacher(lines["greeting"], lines["retry"], tuple(lines["correct"]), lines["finish"])
     if not teacher.correct:
         raise ValueError(f"{name} requires at least one correct-answer message")
     require_recordings(narration, name, teacher.greeting, teacher.retry, teacher.finish, *teacher.correct)
     activities = tuple(read_activity(item, name, narration) for item in profile["games"])
-    return Learner(name, profile["icon"], profile["tint"], teacher, activities)
+    return Learner(name, profile["icon"], tint, teacher, activities)
 
 
 def load_content(path: Path) -> ClubContent:
